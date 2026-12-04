@@ -103,7 +103,7 @@
         <div>
           <h2 class="text-base font-bold text-[#163a70]">Formulir Pengisian Data SIK</h2>
           <p class="text-xs text-slate-500 mt-0.5">
-            Nomor SIK otomatis dari Kolom B terakhir berformat <code class="font-bold text-[#163a70]">SI-XXX/PJ.0155/YYYY</code> (tahun otomatis) dan tetap bisa diketik manual.
+            Nomor SIK otomatis melanjutkan dari Kolom B terakhir (<code class="font-bold text-[#163a70]">SI-XXX/PJ.0155/YYYY</code>) dan tetap bisa diketik manual.
           </p>
         </div>
         <button type="button" onclick="toggleForm()"
@@ -115,12 +115,12 @@
       <form id="sikForm" class="p-6 space-y-5">
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div>
-            <label class="block text-[11px] font-bold text-[#163a70] uppercase tracking-wider mb-1.5">Kode Internal (Kolom A)</label>
+            <label class="block text-[11px] font-bold text-[#163a70] uppercase tracking-wider mb-1.5">Kode Internal (Otomatis)</label>
             <input type="text" id="kode" readonly tabindex="-1"
               class="w-full rounded-lg border border-slate-200 bg-slate-100 text-slate-600 font-bold px-3.5 py-2.5 text-sm cursor-not-allowed select-none outline-none" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-[#163a70] uppercase tracking-wider mb-1.5">Nomor SIK * (Kolom B / Manual)</label>
+            <label class="block text-[11px] font-bold text-[#163a70] uppercase tracking-wider mb-1.5">Nomor SIK * (Auto / Manual)</label>
             <input type="text" id="nomor" required placeholder="SI-381/PJ.0155/2026"
               class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-[#163a70] focus:border-[#163a70] focus:ring-2 focus:ring-blue-100 outline-none transition" />
           </div>
@@ -292,8 +292,8 @@
       desember: 11, des: 11, dec: 11
     };
 
-    // Ekstrak angka dari nilai Kolom B (Nomor) saja
-    function extractNomorKolomB(rawNomor) {
+    // Ekstrak angka urutan dari nilai Kolom B (Nomor) saja
+    function extractNomorUrutKolomB(rawNomor) {
       const text = String(rawNomor || "").trim();
       if (!text) return null;
       const matchSi = text.match(/SI-(\d+)/i);
@@ -302,7 +302,7 @@
       return matchAngka ? parseInt(matchAngka[1], 10) : null;
     }
 
-    // Format Nomor SIK dari nilai Kolom B (tidak jatuh ke Kolom A / kode)
+    // Format tampilan Nomor SIK dari nilai Kolom B
     function formatNomorSikOtomatis(rawNomor) {
       const year = new Date().getFullYear();
       const text = String(rawNomor || "").trim();
@@ -311,25 +311,21 @@
         return text.replace(/\/\d{4}$/, `/${year}`);
       }
 
-      const num = extractNomorKolomB(text);
+      const num = extractNomorUrutKolomB(text);
       const urutAngka = num !== null ? num : 1;
       return `SI-${urutAngka}/PJ.0155/${year}`;
     }
 
-    // Ambil nomor terbesar dari Kolom B pada data sheet SIK lalu tambah 1
-    function hitungNextNomorSik(records, apiNextNomor) {
+    // Ambil nomor SIK terakhir dari Kolom B pada baris data sheet SIK lalu lanjutkan + 1
+    function hitungKelanjutanNomorSik(records) {
       const year = new Date().getFullYear();
-      const nums = records
-        .map(r => extractNomorKolomB(r.nomor))
+      const validNums = (records || [])
+        .map(r => extractNomorUrutKolomB(r.nomor))
         .filter(n => typeof n === "number" && !Number.isNaN(n));
 
-      if (nums.length > 0) {
-        const maxNomorB = Math.max(...nums);
-        return `SI-${maxNomorB + 1}/PJ.0155/${year}`;
-      }
-
-      if (apiNextNomor) {
-        return formatNomorSikOtomatis(apiNextNomor);
+      if (validNums.length > 0) {
+        const lastKolomB = Math.max(...validNums);
+        return `SI-${lastKolomB + 1}/PJ.0155/${year}`;
       }
 
       return `SI-1/PJ.0155/${year}`;
@@ -481,7 +477,7 @@
           }));
 
           currentNextKode = json.nextKode || "";
-          currentFormattedNomorSik = hitungNextNomorSik(allRecords, json.nextNomor);
+          currentFormattedNomorSik = hitungKelanjutanNomorSik(allRecords);
 
           document.getElementById("kode").value = currentNextKode;
           document.getElementById("nomor").value = currentFormattedNomorSik;
