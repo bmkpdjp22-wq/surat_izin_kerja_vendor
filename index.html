@@ -5,42 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Surat Izin Kerja (SIK) - KPDJP</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    body { font-family: 'Plus Jakarta+Sans', sans-serif; }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
   <!-- Header -->
-  <header class="bg-blue-900 text-white shadow-md">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <h1 class="text-lg font-bold tracking-tight">SURAT IZIN KERJA (SIK) VENDOR</h1>
-        <p class="text-blue-200 text-xs">Building Management • Kantor Pusat Direktorat Jenderal Pajak</p>
+  <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-lg font-extrabold text-emerald-300">
+          SIK
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">SURAT IZIN KERJA (SIK) VENDOR</h1>
+          <p class="text-blue-200 text-xs">Building Management • Kantor Pusat Direktorat Jenderal Pajak</p>
+        </div>
       </div>
+
       <button type="button" id="toggleFormBtn" onclick="toggleForm()"
-        class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow transition w-fit">
-        + Input Data SIK
+        class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold shadow-md shadow-emerald-950/20 transition flex items-center gap-2 w-fit">
+        <span>+ Input Data SIK</span>
       </button>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
     <!-- Alert Banner -->
-    <div id="alertBox" class="hidden rounded-lg p-4 text-sm font-medium"></div>
+    <div id="alertBox" class="hidden rounded-xl p-4 text-sm font-medium shadow-sm"></div>
 
     <!-- Kotak Form Pengisian (Muncul saat tombol diklik) -->
-    <section id="formSection" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+    <section id="formSection" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-50 to-blue-50/50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
-          <h2 class="text-base font-semibold text-slate-800">Formulir Pengisian Data SIK</h2>
+          <h2 class="text-base font-bold text-slate-900">Formulir Pengisian Data SIK</h2>
           <p class="text-xs text-slate-500 mt-0.5">
             Kode otomatis dari nomor terakhir + 1. Nomor SIK otomatis dan bisa diketik manual.
           </p>
         </div>
-        <button type="button" onclick="toggleForm()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">
+        <button type="button" onclick="toggleForm()"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition">
           Tutup ✕
         </button>
       </div>
@@ -48,87 +55,87 @@
       <form id="sikForm" class="p-6 space-y-5">
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Kode (Otomatis)</label>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Kode (Otomatis)</label>
             <input type="text" id="kode" readonly tabindex="-1"
-              class="w-full rounded-lg border border-slate-300 bg-slate-100 text-slate-600 font-semibold px-3 py-2 text-sm cursor-not-allowed select-none outline-none" />
+              class="w-full rounded-xl border border-slate-200 bg-slate-100 text-slate-600 font-bold px-3.5 py-2.5 text-sm cursor-not-allowed select-none outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nomor SIK * (Auto / Manual)</label>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Nomor SIK * (Auto / Manual)</label>
             <input type="text" id="nomor" required placeholder="Nomor SIK"
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-blue-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-blue-950 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nama Penanggung Jawab *</label>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Nama Penanggung Jawab *</label>
             <input type="text" id="nama" required placeholder="Nama lengkap penanggung jawab"
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Badan Usaha / PT *</label>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Badan Usaha / PT *</label>
             <input type="text" id="badan" required placeholder="Contoh: PT. Galia Citra Utama"
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nomor KTP / NIK *</label>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Nomor KTP / NIK *</label>
             <input type="text" id="ktp" required maxlength="16" pattern="[0-9]{16}" placeholder="16 digit NIK KTP"
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">No. HP / WhatsApp *</label>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">No. HP / WhatsApp *</label>
             <input type="tel" id="noHp" required placeholder="Contoh: 081234567890"
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Lokasi / Gedung & Lantai *</label>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Lokasi / Gedung & Lantai *</label>
             <input type="text" id="lokasi" required placeholder="Contoh: Lantai 15 Gedung Bhakti KPDJP"
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Alamat Lengkap Penanggung Jawab *</label>
+          <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Alamat Lengkap Penanggung Jawab *</label>
           <input type="text" id="alamat" required placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota/Kabupaten"
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Tanggal Mulai *</label>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Tanggal Mulai *</label>
             <input type="date" id="tanggalMulai" required
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">s.d. Tanggal Selesai</label>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">s.d. Tanggal Selesai</label>
             <input type="date" id="tanggalSelesai"
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Waktu Mulai *</label>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Waktu Mulai *</label>
             <input type="time" id="waktuMulai" required value="08:00"
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">s.d. Waktu Selesai *</label>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">s.d. Waktu Selesai *</label>
             <input type="text" id="waktuSelesai" required value="Selesai" placeholder="17:00 atau Selesai"
-              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Uraian Pekerjaan *</label>
+          <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Uraian Pekerjaan *</label>
           <textarea id="pekerjaan" rows="2" required placeholder="Jelaskan detail pekerjaan yang akan dilakukan..."
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"></textarea>
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition"></textarea>
         </div>
 
-        <div class="flex items-center justify-end gap-3 pt-2">
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
           <button type="button" onclick="resetFormKeepNumbers()"
-            class="px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
             Reset
           </button>
           <button type="submit" id="submitBtn"
-            class="px-6 py-2.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold shadow-sm transition">
+            class="px-6 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold shadow-sm transition">
             Simpan ke Google Sheet
           </button>
         </div>
@@ -136,31 +143,35 @@
     </section>
 
     <!-- Tabel Data Terbaru -->
-    <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-3">
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+      <div class="bg-white px-6 py-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3.5">
           <div>
-            <h2 class="text-base font-semibold text-slate-800">Data SIK Terbaru</h2>
-            <p class="text-xs text-slate-500">Menampilkan 50 entri terakhir dari sheet <strong>SIK</strong></p>
+            <h2 class="text-base font-bold text-slate-900">Data SIK Terbaru</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Menampilkan 50 entri terakhir dari sheet <strong>SIK</strong></p>
           </div>
           <div class="flex items-center gap-2 text-xs">
-            <span id="countAktif" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Aktif: 0</span>
-            <span id="countNonaktif" class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-semibold">Nonaktif: 0</span>
+            <span id="countAktif" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Aktif: 0
+            </span>
+            <span id="countNonaktif" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-50 text-red-700 border border-red-200 font-bold">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span> Nonaktif: 0
+            </span>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2.5">
           <select id="statusFilter" onchange="applyFilters()"
-            class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white focus:border-blue-600 outline-none">
+            class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-white focus:border-blue-600 outline-none transition">
             <option value="ALL">Semua Status</option>
             <option value="AKTIF">Aktif</option>
             <option value="NONAKTIF">Nonaktif</option>
           </select>
           <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari kode, nomor, nama, PT, lokasi..."
-            class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-blue-600 outline-none w-full sm:w-60" />
+            class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs bg-slate-50 hover:bg-white focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none w-full sm:w-64 transition" />
           <button type="button" onclick="loadData()"
-            class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">
-            Refresh
+            class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-bold text-blue-900 transition">
+            ↻ Refresh
           </button>
         </div>
       </div>
@@ -168,22 +179,22 @@
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
-            <tr class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
-              <th class="py-3 px-4 font-semibold">Kode</th>
-              <th class="py-3 px-4 font-semibold">No. SIK</th>
-              <th class="py-3 px-4 font-semibold">Status</th>
-              <th class="py-3 px-4 font-semibold">Penanggung Jawab</th>
-              <th class="py-3 px-4 font-semibold">Badan / PT</th>
-              <th class="py-3 px-4 font-semibold">No. HP</th>
-              <th class="py-3 px-4 font-semibold">Tanggal</th>
-              <th class="py-3 px-4 font-semibold">Waktu</th>
-              <th class="py-3 px-4 font-semibold">Pekerjaan</th>
-              <th class="py-3 px-4 font-semibold">Lokasi</th>
+            <tr class="bg-slate-50 text-slate-500 uppercase tracking-wider text-[11px] border-b border-slate-200">
+              <th class="py-3.5 px-4 font-bold">Kode</th>
+              <th class="py-3.5 px-4 font-bold">No. SIK</th>
+              <th class="py-3.5 px-4 font-bold">Penanggung Jawab</th>
+              <th class="py-3.5 px-4 font-bold">Badan / PT</th>
+              <th class="py-3.5 px-4 font-bold">No. HP</th>
+              <th class="py-3.5 px-4 font-bold">Tanggal</th>
+              <th class="py-3.5 px-4 font-bold">Waktu</th>
+              <th class="py-3.5 px-4 font-bold">Pekerjaan</th>
+              <th class="py-3.5 px-4 font-bold">Lokasi</th>
+              <th class="py-3.5 px-4 font-bold text-right">Status</th>
             </tr>
           </thead>
-          <tbody id="tableBody" class="divide-y divide-slate-200">
+          <tbody id="tableBody" class="divide-y divide-slate-100">
             <tr>
-              <td colspan="10" class="py-8 text-center text-slate-500">Memuat data...</td>
+              <td colspan="10" class="py-10 text-center text-slate-500">Memuat data...</td>
             </tr>
           </tbody>
         </table>
@@ -258,12 +269,12 @@
 
       if (isHidden) {
         section.classList.remove("hidden");
-        btn.textContent = "Tutup Form";
+        btn.innerHTML = `<span>Tutup Form ✕</span>`;
         document.getElementById("kode").value = currentNextKode;
         document.getElementById("nomor").value = currentNextNomor;
       } else {
         section.classList.add("hidden");
-        btn.textContent = "+ Input Data SIK";
+        btn.innerHTML = `<span>+ Input Data SIK</span>`;
       }
     }
 
@@ -282,8 +293,8 @@
       const box = document.getElementById("alertBox");
       box.textContent = message;
       box.className = isSuccess
-        ? "rounded-lg p-4 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200"
-        : "rounded-lg p-4 text-sm font-medium bg-red-50 text-red-800 border border-red-200";
+        ? "rounded-xl p-4 text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-sm"
+        : "rounded-xl p-4 text-sm font-semibold bg-red-50 text-red-800 border border-red-200 shadow-sm";
       box.classList.remove("hidden");
       setTimeout(() => box.classList.add("hidden"), 5000);
     }
@@ -298,7 +309,7 @@
 
     async function loadData() {
       const tbody = document.getElementById("tableBody");
-      tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500">Memuat data...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-500">Memuat data...</td></tr>`;
 
       try {
         const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
@@ -319,18 +330,18 @@
           updateStatusCounters();
           applyFilters();
         } else {
-          tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-red-600">Gagal memuat data: ${json.message}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-red-600">Gagal memuat data: ${json.message}</td></tr>`;
         }
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-red-600">Koneksi gagal. Pastikan URL Apps Script sudah benar & akses diset ke "Anyone".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-red-600">Koneksi gagal. Pastikan URL Apps Script sudah benar & akses diset ke "Anyone".</td></tr>`;
       }
     }
 
     function updateStatusCounters() {
       const aktifCount = allRecords.filter(r => r.computedStatus === "AKTIF").length;
       const nonaktifCount = allRecords.filter(r => r.computedStatus === "NONAKTIF").length;
-      document.getElementById("countAktif").textContent = `Aktif: ${aktifCount}`;
-      document.getElementById("countNonaktif").textContent = `Nonaktif: ${nonaktifCount}`;
+      document.getElementById("countAktif").innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Aktif: ${aktifCount}`;
+      document.getElementById("countNonaktif").innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500"></span> Nonaktif: ${nonaktifCount}`;
     }
 
     function applyFilters() {
@@ -355,34 +366,38 @@
     function renderTable(data) {
       const tbody = document.getElementById("tableBody");
       if (!data || data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500">Tidak ada data SIK yang sesuai.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-500">Tidak ada data SIK yang sesuai.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = data.map(row => {
         const isNonaktif = row.computedStatus === "NONAKTIF";
         const statusBadge = isNonaktif
-          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700 border border-red-200">NONAKTIF</span>`
-          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">AKTIF</span>`;
+          ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-red-100 text-red-700 border border-red-200">
+               <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span> NONAKTIF
+             </span>`
+          : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">
+               <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> AKTIF
+             </span>`;
 
-        const rowBg = isNonaktif ? "bg-red-50/40 hover:bg-red-50/80" : "hover:bg-slate-50";
+        const rowBg = isNonaktif ? "bg-red-50/45 hover:bg-red-50/90" : "hover:bg-blue-50/35";
 
         return `
-          <tr class="${rowBg} transition">
-            <td class="py-3 px-4 font-medium text-slate-500 whitespace-nowrap">${row.kode || "-"}</td>
-            <td class="py-3 px-4 font-semibold text-blue-900 whitespace-nowrap">${row.nomor || "-"}</td>
-            <td class="py-3 px-4 whitespace-nowrap">${statusBadge}</td>
-            <td class="py-3 px-4 font-medium text-slate-800">${row.nama || "-"}</td>
-            <td class="py-3 px-4 text-slate-700">${row.badan || "-"}</td>
-            <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${row.noHp || "-"}</td>
-            <td class="py-3 px-4 text-slate-600 whitespace-nowrap">
+          <tr class="${rowBg} transition-colors">
+            <td class="py-3.5 px-4 font-semibold text-slate-400 whitespace-nowrap">${row.kode || "-"}</td>
+            <td class="py-3.5 px-4 font-bold text-blue-950 whitespace-nowrap">${row.nomor || "-"}</td>
+            <td class="py-3.5 px-4 font-semibold text-slate-800">${row.nama || "-"}</td>
+            <td class="py-3.5 px-4 text-slate-700">${row.badan || "-"}</td>
+            <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${row.noHp || "-"}</td>
+            <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">
               ${row.tanggal || "-"}${row.tanggalSd ? " s.d. " + row.tanggalSd : ""}
             </td>
-            <td class="py-3 px-4 text-slate-600 whitespace-nowrap">
+            <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">
               ${row.waktu || "-"}${row.waktuSd ? " s.d. " + row.waktuSd : ""}
             </td>
-            <td class="py-3 px-4 text-slate-700 max-w-xs">${row.pekerjaan || "-"}</td>
-            <td class="py-3 px-4 text-slate-700">${row.lokasi || "-"}</td>
+            <td class="py-3.5 px-4 text-slate-700 max-w-xs">${row.pekerjaan || "-"}</td>
+            <td class="py-3.5 px-4 text-slate-700">${row.lokasi || "-"}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-right">${statusBadge}</td>
           </tr>
         `;
       }).join("");
@@ -424,7 +439,7 @@
         document.getElementById("waktuMulai").value = "08:00";
         document.getElementById("waktuSelesai").value = "Selesai";
         document.getElementById("formSection").classList.add("hidden");
-        document.getElementById("toggleFormBtn").textContent = "+ Input Data SIK";
+        document.getElementById("toggleFormBtn").innerHTML = `<span>+ Input Data SIK</span>`;
 
         setTimeout(() => {
           loadData();
