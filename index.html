@@ -11,7 +11,7 @@
 
     @page {
       size: A4 portrait;
-      margin: 14mm;
+      margin: 10mm 14mm;
     }
 
     #suratCetakArea {
@@ -26,12 +26,12 @@
         display: block !important;
         width: 100% !important;
         background: #ffffff !important;
-        color: #0f172a !important;
+        color: #000000 !important;
       }
       body:not(.mode-cetak-surat) #suratCetakArea {
         display: none !important;
       }
-      span, div, td, th {
+      span, div, td, th, svg, img {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -236,91 +236,173 @@
 
   </main>
 
-  <!-- Template Lembar Surat Izin Kerja (SIK) Format A4 Siap Print / Save PDF -->
-  <div id="suratCetakArea" class="bg-white text-slate-900">
-    <div style="max-width: 186mm; margin: 0 auto; font-family: Arial, Helvetica, sans-serif; color: #0f172a;">
-      <div style="text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 14px;">
-        <div style="font-size: 13pt; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;">
-          SURAT IZIN KERJA
-        </div>
-        <div style="font-size: 9.5pt; color: #334155; margin-top: 2px;">
-          Building Management • Kantor Pusat Direktorat Jenderal Pajak
-        </div>
-      </div>
+  <!-- Template Lembar SURAT IZIN Resmi DJP Format A4 Siap Print / Save PDF -->
+  <div id="suratCetakArea">
+    <div style="max-width: 182mm; margin: 0 auto; font-family: Arial, Helvetica, sans-serif; color: #000000; font-size: 9.8pt; line-height: 1.35;">
 
-      <div style="text-align: center; font-size: 11.5pt; font-weight: 700; margin-bottom: 16px;">
-        NOMOR &nbsp; <span id="suratNomorSik" style="font-weight: 800;">SI-380/PJ.0155/2026</span>
-      </div>
-
-      <p style="font-size: 10pt; line-height: 1.5; margin-bottom: 12px;">
-        Yang bertanda tangan di bawah ini memberikan izin pelaksanaan pekerjaan di lingkungan Kantor Pusat Direktorat Jenderal Pajak dengan rincian sebagai berikut:
-      </p>
-
-      <table style="width: 100%; border-collapse: collapse; font-size: 10pt; margin-bottom: 16px;">
+      <!-- Kop Instansi DJP -->
+      <table style="width: 100%; border-collapse: collapse; border-bottom: 2.2px solid #000000; margin-bottom: 10px;">
         <tr>
-          <td style="width: 34%; padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700; background: #f8fafc;">Penanggung Jawab</td>
-          <td id="suratNama" style="padding: 6px 8px; border: 1px solid #cbd5e1;">-</td>
-        </tr>
-        <tr>
-          <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700; background: #f8fafc;">Badan Usaha / PT</td>
-          <td id="suratBadan" style="padding: 6px 8px; border: 1px solid #cbd5e1;">-</td>
-        </tr>
-        <tr>
-          <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700; background: #f8fafc;">No. KTP / NIK</td>
-          <td id="suratKtp" style="padding: 6px 8px; border: 1px solid #cbd5e1;">-</td>
-        </tr>
-        <tr>
-          <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700; background: #f8fafc;">No. HP / WhatsApp</td>
-          <td id="suratNoHp" style="padding: 6px 8px; border: 1px solid #cbd5e1;">-</td>
-        </tr>
-        <tr>
-          <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700; background: #f8fafc;">Alamat Penanggung Jawab</td>
-          <td id="suratAlamat" style="padding: 6px 8px; border: 1px solid #cbd5e1;">-</td>
-        </tr>
-        <tr>
-          <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700; background: #f8fafc;">Tanggal Pelaksanaan</td>
-          <td id="suratTanggal" style="padding: 6px 8px; border: 1px solid #cbd5e1;">-</td>
-        </tr>
-        <tr>
-          <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700; background: #f8fafc;">Waktu Pelaksanaan</td>
-          <td id="suratWaktu" style="padding: 6px 8px; border: 1px solid #cbd5e1;">-</td>
-        </tr>
-        <tr>
-          <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700; background: #f8fafc;">Lokasi Pekerjaan</td>
-          <td id="suratLokasi" style="padding: 6px 8px; border: 1px solid #cbd5e1;">-</td>
-        </tr>
-        <tr>
-          <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700; background: #f8fafc; vertical-align: top;">Uraian Pekerjaan</td>
-          <td id="suratPekerjaan" style="padding: 6px 8px; border: 1px solid #cbd5e1; line-height: 1.45;">-</td>
-        </tr>
-        <tr>
-          <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700; background: #f8fafc;">Status Izin</td>
-          <td id="suratStatus" style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700;">-</td>
+          <td style="width: 78px; vertical-align: middle; padding-bottom: 6px; text-align: center;">
+            <svg width="64" height="64" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Lambang Kementerian Keuangan">
+              <polygon points="50,6 92,26 84,78 50,95 16,78 8,26" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+              <polygon points="50,15 82,31 76,72 50,86 24,72 18,31" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/>
+              <path d="M50 24 L56 44 L76 44 L60 56 L66 76 L50 64 L34 76 L40 56 L24 44 L44 44 Z" fill="#facc15"/>
+              <rect x="28" y="78" width="44" height="8" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            </svg>
+          </td>
+          <td style="text-align: center; vertical-align: middle; padding-bottom: 6px;">
+            <div style="font-size: 9.8pt; font-weight: 700; letter-spacing: 0.3px;">KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</div>
+            <div style="font-size: 9.8pt; font-weight: 700;">DIREKTORAT JENDERAL PAJAK</div>
+            <div style="font-size: 9.5pt; font-weight: 700;">SEKRETARIAT DIREKTORAT JENDERAL</div>
+            <div style="font-size: 6.4pt; line-height: 1.25; margin-top: 2px;">
+              JALAN JENDERAL GATOT SOEBROTO KAV. 40-42 JAKARTA 12190<br/>
+              TELEPON (021) 5250208, 5251609; FAKSIMILE (021) 5254701; SITUS www.pajak.go.id;<br/>
+              LAYANAN INFORMASI DAN PENGADUAN KRING PAJAK 1500200;<br/>
+              EMAIL pengaduan@pajak.go.id; informasi@pajak.go.id
+            </div>
+          </td>
+          <td style="width: 78px;"></td>
         </tr>
       </table>
 
-      <p style="font-size: 9.5pt; color: #334155; line-height: 1.5; margin-bottom: 22px;">
-        Pelaksana pekerjaan wajib mematuhi seluruh ketentuan keamanan, keselamatan kerja (K3), kebersihan, serta jam operasional yang ditetapkan oleh Building Management KPDJP.
-      </p>
+      <!-- Judul & Nomor Surat -->
+      <div style="text-align: center; margin-top: 8px; margin-bottom: 12px;">
+        <div style="font-size: 10.2pt; font-weight: 700; text-transform: uppercase;">SURAT IZIN</div>
+        <div style="font-size: 10.2pt; font-weight: 700; margin-top: 1px;">
+          NOMOR &nbsp; <span id="suratNomorSik">SI-380/PJ.0155/2026</span>
+        </div>
+      </div>
 
-      <table style="width: 100%; border-collapse: collapse; font-size: 10pt; text-align: center;">
+      <!-- Kalimat Pembuka -->
+      <div style="margin-bottom: 10px;">
+        Dengan ini memberikan izin <span id="suratIntroNama" style="font-weight: 600;">-</span> untuk melaksanakan pekerjaan <span id="suratIntroPekerjaan" style="font-weight: 600;">-</span> pada :
+      </div>
+
+      <!-- Detail Waktu & Lokasi -->
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px; margin-left: 34px; font-size: 9.6pt;">
         <tr>
-          <td style="width: 50%; padding: 6px; vertical-align: top;">
-            <div>Mengetahui / Menyetujui,</div>
-            <div style="font-weight: 700; margin-bottom: 58px;">Building Management KPDJP</div>
-            <div style="border-top: 1px solid #334155; width: 70%; margin: 0 auto; padding-top: 4px; font-size: 9pt;">
-              ( ________________________ )
-            </div>
-          </td>
-          <td style="width: 50%; padding: 6px; vertical-align: top;">
-            <div id="suratKotaTanggal">Jakarta, 4 Desember 2026</div>
-            <div style="font-weight: 700; margin-bottom: 58px;">Penanggung Jawab Pekerjaan</div>
-            <div id="suratTtdNama" style="border-top: 1px solid #334155; width: 70%; margin: 0 auto; padding-top: 4px; font-size: 9pt; font-weight: 700;">
-              -
-            </div>
+          <td style="width: 110px; padding: 1.5px 0;">Tanggal</td>
+          <td style="width: 14px; padding: 1.5px 0;">:</td>
+          <td id="suratTanggal" style="padding: 1.5px 0;">-</td>
+        </tr>
+        <tr>
+          <td style="padding: 1.5px 0;">Waktu</td>
+          <td style="padding: 1.5px 0;">:</td>
+          <td id="suratWaktu" style="padding: 1.5px 0;">-</td>
+        </tr>
+        <tr>
+          <td style="padding: 1.5px 0;">Lokasi</td>
+          <td style="padding: 1.5px 0;">:</td>
+          <td id="suratLokasi" style="padding: 1.5px 0;">-</td>
+        </tr>
+      </table>
+
+      <!-- Penanggung Jawab -->
+      <div style="margin-bottom: 8px;">Penanggung jawab pekerjaan tersebut di atas adalah:</div>
+
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px; margin-left: 34px; font-size: 9.6pt;">
+        <tr>
+          <td style="width: 145px; padding: 1.5px 0;">Nama</td>
+          <td style="width: 14px; padding: 1.5px 0;">:</td>
+          <td id="suratNama" style="padding: 1.5px 0;">-</td>
+        </tr>
+        <tr>
+          <td style="padding: 1.5px 0;">Alamat</td>
+          <td style="padding: 1.5px 0;">:</td>
+          <td id="suratAlamat" style="padding: 1.5px 0;">-</td>
+        </tr>
+        <tr>
+          <td style="padding: 1.5px 0;">No. Identitas/NIP</td>
+          <td style="padding: 1.5px 0;">:</td>
+          <td id="suratKtp" style="padding: 1.5px 0;">-</td>
+        </tr>
+        <tr>
+          <td style="padding: 1.5px 0;">Kontak</td>
+          <td style="padding: 1.5px 0;">:</td>
+          <td id="suratNoHp" style="padding: 1.5px 0;">-</td>
+        </tr>
+      </table>
+
+      <!-- Ketentuan & Penutup -->
+      <div style="margin-bottom: 8px; line-height: 1.38;">
+        Apabila pekerjaan telah diselesaikan, penanggung jawab pekerjaan menyelesaikan administrasi berita acara serah terima dengan Building Management Kantor Pusat Direktorat Jenderal Pajak.
+      </div>
+      <div style="margin-bottom: 10px;">
+        Demikian surat izin ini dibuat untuk digunakan sebagaimana mestinya.
+      </div>
+
+      <!-- Blok Tanggal & Pejabat Penandatangan -->
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 9.6pt;">
+        <tr>
+          <td style="width: 52%;"></td>
+          <td style="width: 48%; text-align: left; padding-left: 12px;">
+            <div id="suratKotaTanggal">Jakarta, 04 Desember 2026</div>
+            <div>Kasubbag Urusan Dalam</div>
+            <div style="height: 46px;"></div>
+            <div style="font-weight: 700; text-decoration: underline;">Yulianto</div>
+            <div>NIP. 19720703 199201 1 001</div>
           </td>
         </tr>
       </table>
+
+      <!-- Tabel Kontrol Mulai Bekerja -->
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid #000000; font-size: 8.8pt; text-align: center; margin-bottom: 10px;">
+        <thead>
+          <tr>
+            <th colspan="2" style="border: 1px solid #000000; padding: 3px 6px; font-weight: 700; width: 34%;">Mulai Bekerja</th>
+            <th colspan="3" style="border: 1px solid #000000; padding: 3px 6px; font-weight: 700; width: 66%;">Mengetahui</th>
+          </tr>
+          <tr>
+            <th style="border: 1px solid #000000; padding: 3px 6px; font-weight: 600; width: 20%;">Hari/Tanggal</th>
+            <th style="border: 1px solid #000000; padding: 3px 6px; font-weight: 600; width: 14%;">Jam</th>
+            <th style="border: 1px solid #000000; padding: 3px 6px; font-weight: 600; width: 24%;">Building Management</th>
+            <th style="border: 1px solid #000000; padding: 3px 6px; font-weight: 600; width: 22%;">Pengawas Teknis</th>
+            <th style="border: 1px solid #000000; padding: 3px 6px; font-weight: 600; width: 20%;">Security</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border: 1px solid #000000; height: 34px;"></td>
+            <td style="border: 1px solid #000000; height: 34px;"></td>
+            <td style="border: 1px solid #000000; height: 34px;"></td>
+            <td style="border: 1px solid #000000; height: 34px;"></td>
+            <td style="border: 1px solid #000000; height: 34px;"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Tabel Kontrol Selesai -->
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid #000000; font-size: 8.8pt; text-align: center; margin-bottom: 10px;">
+        <thead>
+          <tr>
+            <th colspan="2" style="border: 1px solid #000000; padding: 3px 6px; font-weight: 700; width: 34%;">Selesai</th>
+            <th colspan="3" style="border: 1px solid #000000; padding: 3px 6px; font-weight: 700; width: 66%;">Mengetahui</th>
+          </tr>
+          <tr>
+            <th style="border: 1px solid #000000; padding: 3px 6px; font-weight: 600; width: 20%;">Hari/Tanggal</th>
+            <th style="border: 1px solid #000000; padding: 3px 6px; font-weight: 600; width: 14%;">Jam</th>
+            <th style="border: 1px solid #000000; padding: 3px 6px; font-weight: 600; width: 24%;">Building Management</th>
+            <th style="border: 1px solid #000000; padding: 3px 6px; font-weight: 600; width: 22%;">Pengawas Teknis</th>
+            <th style="border: 1px solid #000000; padding: 3px 6px; font-weight: 600; width: 20%;">Security</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border: 1px solid #000000; height: 34px;"></td>
+            <td style="border: 1px solid #000000; height: 34px;"></td>
+            <td style="border: 1px solid #000000; height: 34px;"></td>
+            <td style="border: 1px solid #000000; height: 34px;"></td>
+            <td style="border: 1px solid #000000; height: 34px;"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Kode Klasifikasi -->
+      <div style="font-size: 8.8pt; font-weight: 700;">
+        Kp. : PJ.015/PJ.0155
+      </div>
+
     </div>
   </div>
 
@@ -347,6 +429,15 @@
       november: 10, nov: 10,
       desember: 11, des: 11, dec: 11
     };
+
+    const NAMA_BULAN_ID = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    const NAMA_HARI_ID = [
+      "Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"
+    ];
 
     function formatNomorSikOtomatis(rawNomor, rawKode) {
       const year = new Date().getFullYear();
@@ -418,6 +509,22 @@
       return null;
     }
 
+    function formatTanggalSuratLengkap(rawTanggal, rawTanggalSd) {
+      const dt = parseFlexibleDate(rawTanggal);
+      let baseText = rawTanggal || "-";
+      if (dt) {
+        const hari = NAMA_HARI_ID[dt.getDay()];
+        const tgl = String(dt.getDate()).padStart(2, "0");
+        const bln = NAMA_BULAN_ID[dt.getMonth()];
+        const thn = dt.getFullYear();
+        baseText = `${hari}, ${tgl} ${bln} ${thn}`;
+      }
+      if (rawTanggalSd) {
+        return `${baseText} s.d. ${rawTanggalSd}`;
+      }
+      return baseText;
+    }
+
     function getSikStatus(row) {
       const endDate = parseFlexibleDate(row.tanggalSd) || parseFlexibleDate(row.tanggal);
       if (!endDate) return "AKTIF";
@@ -432,27 +539,28 @@
       const row = visibleRecords[index];
       if (!row) return;
 
-      document.getElementById("suratNomorSik").textContent = row.formattedNomor || row.nomor || "-";
-      document.getElementById("suratNama").textContent = row.nama || "-";
-      document.getElementById("suratBadan").textContent = row.badan || "-";
+      const noSurat = row.formattedNomor || row.nomor || "-";
+      const nama = row.nama || "-";
+      const pekerjaan = row.pekerjaan || "-";
+      const waktuText = row.waktuSd
+        ? `${row.waktu || "-"} s/d ${row.waktuSd}`
+        : (row.waktu || "-");
+
+      document.getElementById("suratNomorSik").textContent = noSurat;
+      document.getElementById("suratIntroNama").textContent = nama;
+      document.getElementById("suratIntroPekerjaan").textContent = pekerjaan;
+      document.getElementById("suratTanggal").textContent = formatTanggalSuratLengkap(row.tanggal, row.tanggalSd);
+      document.getElementById("suratWaktu").textContent = waktuText;
+      document.getElementById("suratLokasi").textContent = row.lokasi || "-";
+
+      document.getElementById("suratNama").textContent = nama;
+      document.getElementById("suratAlamat").textContent = row.alamat || "-";
       document.getElementById("suratKtp").textContent = row.ktp || "-";
       document.getElementById("suratNoHp").textContent = row.noHp || "-";
-      document.getElementById("suratAlamat").textContent = row.alamat || "-";
-      document.getElementById("suratTanggal").textContent = row.tanggalSd
-        ? `${row.tanggal || "-"} s.d. ${row.tanggalSd}`
-        : (row.tanggal || "-");
-      document.getElementById("suratWaktu").textContent = row.waktuSd
-        ? `${row.waktu || "-"} s.d. ${row.waktuSd}`
-        : (row.waktu || "-");
-      document.getElementById("suratLokasi").textContent = row.lokasi || "-";
-      document.getElementById("suratPekerjaan").textContent = row.pekerjaan || "-";
-      document.getElementById("suratStatus").textContent = row.computedStatus || "AKTIF";
 
-      const tglSurat = new Date().toLocaleDateString("id-ID", {
-        day: "numeric", month: "long", year: "numeric"
-      });
+      const now = new Date();
+      const tglSurat = `${String(now.getDate()).padStart(2, "0")} ${NAMA_BULAN_ID[now.getMonth()]} ${now.getFullYear()}`;
       document.getElementById("suratKotaTanggal").textContent = `Jakarta, ${tglSurat}`;
-      document.getElementById("suratTtdNama").textContent = row.nama || "-";
 
       document.body.classList.add("mode-cetak-surat");
       window.print();
