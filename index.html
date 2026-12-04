@@ -204,58 +204,42 @@
 
     <!-- Tabel Data Terbaru -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 border-t-4 border-t-[#163a70] overflow-hidden">
-      <div class="bg-[#f8fafc] px-6 py-4 border-b border-slate-200 flex flex-col gap-3">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <div>
-              <h2 class="text-base font-bold text-[#163a70]">Data SIK Terbaru</h2>
-              <p class="text-xs text-slate-500">Menampilkan 50 entri terakhir dari sheet <strong>SIK</strong></p>
-            </div>
-
-            <!-- Filter Status Klik Langsung dengan Jumlah -->
-            <div class="flex flex-wrap items-center gap-1.5 text-xs no-print" id="statusFilterChips">
-              <button type="button" id="chipAll" onclick="selectStatusFilter('ALL')"
-                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold border transition bg-[#163a70] text-white border-[#163a70]">
-                Semua: <span id="countAll">0</span>
-              </button>
-              <button type="button" id="chipAktif" onclick="selectStatusFilter('AKTIF')"
-                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold border transition bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200">
-                <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Aktif: <span id="countAktif">0</span>
-              </button>
-              <button type="button" id="chipNonaktif" onclick="selectStatusFilter('NONAKTIF')"
-                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold border transition bg-red-100 text-red-700 border-red-200 hover:bg-red-200">
-                <span class="w-2 h-2 rounded-full bg-red-600"></span> Nonaktif: <span id="countNonaktif">0</span>
-              </button>
-            </div>
+      <div class="bg-[#f8fafc] px-6 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div>
+            <h2 class="text-base font-bold text-[#163a70]">Data SIK Terbaru</h2>
+            <p class="text-xs text-slate-500">Menampilkan 50 entri terakhir dari sheet <strong>SIK</strong></p>
           </div>
 
-          <!-- Tombol Filter Kecil, Cetak A4 & Refresh di Atas Tabel -->
-          <div class="flex flex-wrap items-center gap-2 no-print">
-            <button type="button" id="toggleFilterBtn" onclick="toggleFilterBar()"
-              class="px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition flex items-center gap-1">
-              <span>▾ Filter</span>
+          <!-- Filter Status Klik Langsung dengan Jumlah -->
+          <div class="flex flex-wrap items-center gap-1.5 text-xs no-print" id="statusFilterChips">
+            <button type="button" id="chipAll" onclick="selectStatusFilter('ALL')"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold border transition bg-[#163a70] text-white border-[#163a70]">
+              Semua: <span id="countAll">0</span>
             </button>
-            <button type="button" onclick="cetakFormatA4()"
-              class="px-2.5 py-1 rounded-md border border-[#163a70] bg-[#163a70] hover:bg-[#0f274c] text-white text-xs font-bold transition flex items-center gap-1">
-              <span>🖨 Cetak (A4)</span>
+            <button type="button" id="chipAktif" onclick="selectStatusFilter('AKTIF')"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold border transition bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Aktif: <span id="countAktif">0</span>
             </button>
-            <button type="button" onclick="loadData()"
-              class="px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-[#163a70] transition">
-              ↻ Refresh
+            <button type="button" id="chipNonaktif" onclick="selectStatusFilter('NONAKTIF')"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold border transition bg-red-100 text-red-700 border-red-200 hover:bg-red-200">
+              <span class="w-2 h-2 rounded-full bg-red-600"></span> Nonaktif: <span id="countNonaktif">0</span>
             </button>
           </div>
         </div>
 
-        <!-- Bar Filter (Bisa disembunyikan/ditampilkan via tombol Filter kecil) -->
-        <div id="filterBar" class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-200/80 no-print">
-          <select id="statusFilter" onchange="selectStatusFilter(this.value)"
-            class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-700 bg-white focus:border-[#163a70] outline-none">
-            <option value="ALL">Semua Status</option>
-            <option value="AKTIF">Aktif</option>
-            <option value="NONAKTIF">Nonaktif</option>
-          </select>
-          <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari nomor SIK, nama, PT, atau lokasi..."
-            class="rounded-lg border border-slate-300 px-3.5 py-1.5 text-xs sm:text-sm bg-white focus:border-[#163a70] focus:ring-2 focus:ring-blue-100 outline-none w-full sm:w-64 transition" />
+        <!-- Kolom Cari, Tombol Cetak A4 & Refresh di Atas Tabel -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari nomor SIK, nama, PT, lokasi..."
+            class="rounded-md border border-slate-300 px-3 py-1 text-xs bg-white focus:border-[#163a70] focus:ring-2 focus:ring-blue-100 outline-none w-52 sm:w-60 transition" />
+          <button type="button" onclick="cetakFormatA4()"
+            class="px-2.5 py-1 rounded-md border border-[#163a70] bg-[#163a70] hover:bg-[#0f274c] text-white text-xs font-bold transition flex items-center gap-1">
+            <span>🖨 Cetak (A4)</span>
+          </button>
+          <button type="button" onclick="loadData()"
+            class="px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-[#163a70] transition">
+            ↻ Refresh
+          </button>
         </div>
       </div>
 
@@ -375,8 +359,6 @@
 
     function selectStatusFilter(statusVal) {
       activeStatusFilter = statusVal;
-      const selectEl = document.getElementById("statusFilter");
-      if (selectEl) selectEl.value = statusVal;
 
       const chipAll = document.getElementById("chipAll");
       const chipAktif = document.getElementById("chipAktif");
@@ -406,19 +388,6 @@
       const metaEl = document.getElementById("printMetaInfo");
       if (metaEl) metaEl.textContent = `${labelMap[activeStatusFilter]} • Dicetak: ${tglCetak}`;
       window.print();
-    }
-
-    function toggleFilterBar() {
-      const bar = document.getElementById("filterBar");
-      const btn = document.getElementById("toggleFilterBtn");
-      const isHidden = bar.classList.contains("hidden");
-      if (isHidden) {
-        bar.classList.remove("hidden");
-        btn.innerHTML = `<span>▾ Filter</span>`;
-      } else {
-        bar.classList.add("hidden");
-        btn.innerHTML = `<span>▸ Filter</span>`;
-      }
     }
 
     function toggleForm() {
