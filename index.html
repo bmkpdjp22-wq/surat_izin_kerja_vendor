@@ -193,10 +193,7 @@
   </main>
 
   <script>
-    // =========================================================================
-    // WAJIB GANTI URL DI BAWAH INI DENGAN URL WEB APP APPS SCRIPT ANDA (/exec)
-    // =========================================================================
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/PASTE_DEPLOYMENT_ID_ANDA_DI_SINI/exec";
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyHXGt16GJVhJI2Iy5s8tNRKswBKL-6dfstaDl_uYoryGJIL6KxDFO3uJuwnwX3GrsR/exec";
 
     let allRecords = [];
     let currentNextKode = "";
@@ -217,26 +214,20 @@
       desember: 11, des: 11, dec: 11
     };
 
-    // Parsing berbagai format tanggal dari sheet SIK menjadi objek Date (akhir hari 23:59:59)
     function parseFlexibleDate(str) {
       if (!str) return null;
-      let clean = String(str).trim();
-      // Hapus nama hari di depan jika ada, misal "Sabtu, 22 Juli 2017" -> "22 Juli 2017"
-      clean = clean.replace(/^[a-zA-Z]+,\s*/, "");
+      let clean = String(str).trim().replace(/^[a-zA-Z]+,\s*/, "");
 
-      // Format DD/MM/YYYY atau DD-MM-YYYY
       const dmy = clean.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
       if (dmy) {
         return new Date(parseInt(dmy[3], 10), parseInt(dmy[2], 10) - 1, parseInt(dmy[1], 10), 23, 59, 59);
       }
 
-      // Format YYYY-MM-DD
       const ymd = clean.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
       if (ymd) {
         return new Date(parseInt(ymd[1], 10), parseInt(ymd[2], 10) - 1, parseInt(ymd[3], 10), 23, 59, 59);
       }
 
-      // Format "06 Juli 2026" atau "26 Jul 2017"
       const textMonth = clean.match(/^(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})$/);
       if (textMonth) {
         const day = parseInt(textMonth[1], 10);
@@ -250,16 +241,13 @@
       return null;
     }
 
-    // Cek status AKTIF vs NONAKTIF berdasarkan tanggal terakhir kerja
     function getSikStatus(row) {
-      // Prioritaskan kolom s.d. Tanggal Selesai (tanggalSd), jika kosong pakai Tanggal Mulai (tanggal)
       const endDate = parseFlexibleDate(row.tanggalSd) || parseFlexibleDate(row.tanggal);
       if (!endDate) return "AKTIF";
 
       const todayStart = new Date();
       todayStart.setHours(0, 0, 0, 0);
 
-      // Jika tanggal terakhir kerja < hari ini (00:00), berarti sudah lewat -> NONAKTIF
       return endDate < todayStart ? "NONAKTIF" : "AKTIF";
     }
 
@@ -311,11 +299,6 @@
     async function loadData() {
       const tbody = document.getElementById("tableBody");
       tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500">Memuat data...</td></tr>`;
-
-      if (GAS_WEB_APP_URL.includes("PASTE_DEPLOYMENT_ID_ANDA_DI_SINI")) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-red-600 font-semibold">URL Apps Script belum diisi di file index.html!</td></tr>`;
-        return;
-      }
 
       try {
         const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
@@ -408,11 +391,6 @@
     document.getElementById("sikForm").addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      if (GAS_WEB_APP_URL.includes("PASTE_DEPLOYMENT_ID_ANDA_DI_SINI")) {
-        showAlert("Gagal: Anda belum memasukkan URL Web App Apps Script pada file index.html.", false);
-        return;
-      }
-
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
@@ -448,7 +426,6 @@
         document.getElementById("formSection").classList.add("hidden");
         document.getElementById("toggleFormBtn").textContent = "+ Input Data SIK";
 
-        // Tunggu 1.5 detik agar Google Sheet selesai menulis baris baru lalu refresh tabel
         setTimeout(() => {
           loadData();
         }, 1500);
