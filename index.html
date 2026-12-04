@@ -14,7 +14,7 @@
 
   <!-- Header -->
   <header class="bg-blue-900 text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <h1 class="text-lg font-bold tracking-tight">SURAT IZIN KERJA (SIK) VENDOR</h1>
         <p class="text-blue-200 text-xs">Building Management • Kantor Pusat Direktorat Jenderal Pajak</p>
@@ -26,12 +26,12 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
     <!-- Alert Banner -->
     <div id="alertBox" class="hidden rounded-lg p-4 text-sm font-medium"></div>
 
-    <!-- Kotak Form Pengisian (Tersembunyi sampai tombol diklik) -->
+    <!-- Kotak Form Pengisian (Muncul saat tombol diklik) -->
     <section id="formSection" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
@@ -137,14 +137,27 @@
 
     <!-- Tabel Data Terbaru -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h2 class="text-base font-semibold text-slate-800">Data SIK Terbaru</h2>
-          <p class="text-xs text-slate-500">Menampilkan 40 entri terakhir dari sheet <strong>SIK</strong></p>
+      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-slate-800">Data SIK Terbaru</h2>
+            <p class="text-xs text-slate-500">Menampilkan 50 entri terakhir dari sheet <strong>SIK</strong></p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="countAktif" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Aktif: 0</span>
+            <span id="countNonaktif" class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-semibold">Nonaktif: 0</span>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <input type="text" id="searchInput" placeholder="Cari kode, nomor, nama, PT, lokasi..."
-            class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-blue-600 outline-none w-full sm:w-64" />
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="statusFilter" onchange="applyFilters()"
+            class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white focus:border-blue-600 outline-none">
+            <option value="ALL">Semua Status</option>
+            <option value="AKTIF">Aktif</option>
+            <option value="NONAKTIF">Nonaktif</option>
+          </select>
+          <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari kode, nomor, nama, PT, lokasi..."
+            class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-blue-600 outline-none w-full sm:w-60" />
           <button type="button" onclick="loadData()"
             class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">
             Refresh
@@ -158,6 +171,7 @@
             <tr class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
               <th class="py-3 px-4 font-semibold">Kode</th>
               <th class="py-3 px-4 font-semibold">No. SIK</th>
+              <th class="py-3 px-4 font-semibold">Status</th>
               <th class="py-3 px-4 font-semibold">Penanggung Jawab</th>
               <th class="py-3 px-4 font-semibold">Badan / PT</th>
               <th class="py-3 px-4 font-semibold">No. HP</th>
@@ -169,7 +183,7 @@
           </thead>
           <tbody id="tableBody" class="divide-y divide-slate-200">
             <tr>
-              <td colspan="9" class="py-8 text-center text-slate-500">Memuat data...</td>
+              <td colspan="10" class="py-8 text-center text-slate-500">Memuat data...</td>
             </tr>
           </tbody>
         </table>
@@ -180,13 +194,74 @@
 
   <script>
     // =========================================================================
-    // GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+    // WAJIB GANTI URL DI BAWAH INI DENGAN URL WEB APP APPS SCRIPT ANDA (/exec)
     // =========================================================================
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/PASTE_DEPLOYMENT_ID_ANDA_DI_SINI/exec";
 
     let allRecords = [];
     let currentNextKode = "";
     let currentNextNomor = "";
+
+    const BULAN_MAP = {
+      januari: 0, jan: 0,
+      februari: 1, feb: 1,
+      maret: 2, mar: 2,
+      april: 3, apr: 3,
+      mei: 4, may: 4,
+      juni: 5, jun: 5,
+      juli: 6, jul: 6,
+      agustus: 7, agu: 7, agt: 7, aug: 7,
+      september: 8, sep: 8,
+      oktober: 9, okt: 9, oct: 9,
+      november: 10, nov: 10,
+      desember: 11, des: 11, dec: 11
+    };
+
+    // Parsing berbagai format tanggal dari sheet SIK menjadi objek Date (akhir hari 23:59:59)
+    function parseFlexibleDate(str) {
+      if (!str) return null;
+      let clean = String(str).trim();
+      // Hapus nama hari di depan jika ada, misal "Sabtu, 22 Juli 2017" -> "22 Juli 2017"
+      clean = clean.replace(/^[a-zA-Z]+,\s*/, "");
+
+      // Format DD/MM/YYYY atau DD-MM-YYYY
+      const dmy = clean.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmy) {
+        return new Date(parseInt(dmy[3], 10), parseInt(dmy[2], 10) - 1, parseInt(dmy[1], 10), 23, 59, 59);
+      }
+
+      // Format YYYY-MM-DD
+      const ymd = clean.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (ymd) {
+        return new Date(parseInt(ymd[1], 10), parseInt(ymd[2], 10) - 1, parseInt(ymd[3], 10), 23, 59, 59);
+      }
+
+      // Format "06 Juli 2026" atau "26 Jul 2017"
+      const textMonth = clean.match(/^(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})$/);
+      if (textMonth) {
+        const day = parseInt(textMonth[1], 10);
+        const monthIdx = BULAN_MAP[textMonth[2].toLowerCase()];
+        const year = parseInt(textMonth[3], 10);
+        if (monthIdx !== undefined) {
+          return new Date(year, monthIdx, day, 23, 59, 59);
+        }
+      }
+
+      return null;
+    }
+
+    // Cek status AKTIF vs NONAKTIF berdasarkan tanggal terakhir kerja
+    function getSikStatus(row) {
+      // Prioritaskan kolom s.d. Tanggal Selesai (tanggalSd), jika kosong pakai Tanggal Mulai (tanggal)
+      const endDate = parseFlexibleDate(row.tanggalSd) || parseFlexibleDate(row.tanggal);
+      if (!endDate) return "AKTIF";
+
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+
+      // Jika tanggal terakhir kerja < hari ini (00:00), berarti sudah lewat -> NONAKTIF
+      return endDate < todayStart ? "NONAKTIF" : "AKTIF";
+    }
 
     function toggleForm() {
       const section = document.getElementById("formSection");
@@ -235,70 +310,109 @@
 
     async function loadData() {
       const tbody = document.getElementById("tableBody");
-      tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500">Memuat data...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500">Memuat data...</td></tr>`;
+
+      if (GAS_WEB_APP_URL.includes("PASTE_DEPLOYMENT_ID_ANDA_DI_SINI")) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-red-600 font-semibold">URL Apps Script belum diisi di file index.html!</td></tr>`;
+        return;
+      }
 
       try {
         const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
         const json = await res.json();
 
         if (json.status === "success") {
-          allRecords = json.data;
+          allRecords = (json.data || []).map(item => ({
+            ...item,
+            computedStatus: getSikStatus(item)
+          }));
+
           currentNextKode = json.nextKode || "";
           currentNextNomor = json.nextNomor || "";
 
           document.getElementById("kode").value = currentNextKode;
           document.getElementById("nomor").value = currentNextNomor;
 
-          renderTable(allRecords);
+          updateStatusCounters();
+          applyFilters();
         } else {
-          tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-red-600">Gagal memuat data: ${json.message}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-red-600">Gagal memuat data: ${json.message}</td></tr>`;
         }
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-red-600">Koneksi gagal. Pastikan URL Apps Script sudah benar & akses diset ke "Anyone".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-red-600">Koneksi gagal. Pastikan URL Apps Script sudah benar & akses diset ke "Anyone".</td></tr>`;
       }
+    }
+
+    function updateStatusCounters() {
+      const aktifCount = allRecords.filter(r => r.computedStatus === "AKTIF").length;
+      const nonaktifCount = allRecords.filter(r => r.computedStatus === "NONAKTIF").length;
+      document.getElementById("countAktif").textContent = `Aktif: ${aktifCount}`;
+      document.getElementById("countNonaktif").textContent = `Nonaktif: ${nonaktifCount}`;
+    }
+
+    function applyFilters() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase();
+      const statusVal = document.getElementById("statusFilter").value;
+
+      const filtered = allRecords.filter(r => {
+        const matchStatus = statusVal === "ALL" || r.computedStatus === statusVal;
+        const matchText =
+          String(r.kode || "").toLowerCase().includes(keyword) ||
+          String(r.nomor || "").toLowerCase().includes(keyword) ||
+          String(r.nama || "").toLowerCase().includes(keyword) ||
+          String(r.badan || "").toLowerCase().includes(keyword) ||
+          String(r.pekerjaan || "").toLowerCase().includes(keyword) ||
+          String(r.lokasi || "").toLowerCase().includes(keyword);
+        return matchStatus && matchText;
+      });
+
+      renderTable(filtered);
     }
 
     function renderTable(data) {
       const tbody = document.getElementById("tableBody");
       if (!data || data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500">Belum ada data SIK.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500">Tidak ada data SIK yang sesuai.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = data.map(row => `
-        <tr class="hover:bg-slate-50 transition">
-          <td class="py-3 px-4 font-medium text-slate-500 whitespace-nowrap">${row.kode || "-"}</td>
-          <td class="py-3 px-4 font-semibold text-blue-900 whitespace-nowrap">${row.nomor || "-"}</td>
-          <td class="py-3 px-4 font-medium text-slate-800">${row.nama || "-"}</td>
-          <td class="py-3 px-4 text-slate-700">${row.badan || "-"}</td>
-          <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${row.noHp || "-"}</td>
-          <td class="py-3 px-4 text-slate-600 whitespace-nowrap">
-            ${row.tanggal || "-"}${row.tanggalSd ? " s.d. " + row.tanggalSd : ""}
-          </td>
-          <td class="py-3 px-4 text-slate-600 whitespace-nowrap">
-            ${row.waktu || "-"}${row.waktuSd ? " s.d. " + row.waktuSd : ""}
-          </td>
-          <td class="py-3 px-4 text-slate-700 max-w-xs">${row.pekerjaan || "-"}</td>
-          <td class="py-3 px-4 text-slate-700">${row.lokasi || "-"}</td>
-        </tr>
-      `).join("");
-    }
+      tbody.innerHTML = data.map(row => {
+        const isNonaktif = row.computedStatus === "NONAKTIF";
+        const statusBadge = isNonaktif
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700 border border-red-200">NONAKTIF</span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">AKTIF</span>`;
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      const keyword = e.target.value.toLowerCase();
-      const filtered = allRecords.filter(r =>
-        String(r.kode || "").toLowerCase().includes(keyword) ||
-        String(r.nomor || "").toLowerCase().includes(keyword) ||
-        String(r.nama || "").toLowerCase().includes(keyword) ||
-        String(r.badan || "").toLowerCase().includes(keyword) ||
-        String(r.pekerjaan || "").toLowerCase().includes(keyword) ||
-        String(r.lokasi || "").toLowerCase().includes(keyword)
-      );
-      renderTable(filtered);
-    });
+        const rowBg = isNonaktif ? "bg-red-50/40 hover:bg-red-50/80" : "hover:bg-slate-50";
+
+        return `
+          <tr class="${rowBg} transition">
+            <td class="py-3 px-4 font-medium text-slate-500 whitespace-nowrap">${row.kode || "-"}</td>
+            <td class="py-3 px-4 font-semibold text-blue-900 whitespace-nowrap">${row.nomor || "-"}</td>
+            <td class="py-3 px-4 whitespace-nowrap">${statusBadge}</td>
+            <td class="py-3 px-4 font-medium text-slate-800">${row.nama || "-"}</td>
+            <td class="py-3 px-4 text-slate-700">${row.badan || "-"}</td>
+            <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${row.noHp || "-"}</td>
+            <td class="py-3 px-4 text-slate-600 whitespace-nowrap">
+              ${row.tanggal || "-"}${row.tanggalSd ? " s.d. " + row.tanggalSd : ""}
+            </td>
+            <td class="py-3 px-4 text-slate-600 whitespace-nowrap">
+              ${row.waktu || "-"}${row.waktuSd ? " s.d. " + row.waktuSd : ""}
+            </td>
+            <td class="py-3 px-4 text-slate-700 max-w-xs">${row.pekerjaan || "-"}</td>
+            <td class="py-3 px-4 text-slate-700">${row.lokasi || "-"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
 
     document.getElementById("sikForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      if (GAS_WEB_APP_URL.includes("PASTE_DEPLOYMENT_ID_ANDA_DI_SINI")) {
+        showAlert("Gagal: Anda belum memasukkan URL Web App Apps Script pada file index.html.", false);
+        return;
+      }
+
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
@@ -327,16 +441,17 @@
           body: JSON.stringify(payload)
         });
 
-        showAlert(`Tersimpan! Kode ${currentNextKode} | No. SIK ${nomorInput} dikirim ke Google Sheet.`, true);
+        showAlert(`Data SIK ${nomorInput} (Kode ${currentNextKode}) berhasil dikirim ke Google Sheet!`, true);
         document.getElementById("sikForm").reset();
         document.getElementById("waktuMulai").value = "08:00";
         document.getElementById("waktuSelesai").value = "Selesai";
         document.getElementById("formSection").classList.add("hidden");
         document.getElementById("toggleFormBtn").textContent = "+ Input Data SIK";
 
+        // Tunggu 1.5 detik agar Google Sheet selesai menulis baris baru lalu refresh tabel
         setTimeout(() => {
           loadData();
-        }, 1200);
+        }, 1500);
       } catch (error) {
         showAlert("Gagal mengirim data ke Google Sheets.", false);
       } finally {
