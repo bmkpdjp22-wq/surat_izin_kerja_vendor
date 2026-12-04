@@ -179,21 +179,20 @@
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="bg-[#163a70] text-white uppercase tracking-wider text-[11px]">
-              <th class="py-3.5 px-4 font-bold">Kode</th>
-              <th class="py-3.5 px-4 font-bold">No. SIK</th>
-              <th class="py-3.5 px-4 font-bold">Penanggung Jawab</th>
-              <th class="py-3.5 px-4 font-bold">Badan / PT</th>
-              <th class="py-3.5 px-4 font-bold">No. HP</th>
-              <th class="py-3.5 px-4 font-bold">Tanggal</th>
-              <th class="py-3.5 px-4 font-bold">Waktu</th>
-              <th class="py-3.5 px-4 font-bold">Pekerjaan</th>
-              <th class="py-3.5 px-4 font-bold">Lokasi</th>
-              <th class="py-3.5 px-4 font-bold text-right">Status</th>
+              <th class="py-3.5 px-3 font-bold">Kode</th>
+              <th class="py-3.5 px-3 font-bold">No. SIK</th>
+              <th class="py-3.5 px-3 font-bold">Penanggung Jawab</th>
+              <th class="py-3.5 px-3 font-bold">Badan / PT</th>
+              <th class="py-3.5 px-3 font-bold">No. HP</th>
+              <th class="py-3.5 px-3 font-bold w-36">Tanggal</th>
+              <th class="py-3.5 px-3 font-bold w-28">Waktu</th>
+              <th class="py-3.5 px-4 font-bold min-w-[260px]">Pekerjaan & Lokasi</th>
+              <th class="py-3.5 px-3 font-bold text-right">Status</th>
             </tr>
           </thead>
           <tbody id="tableBody" class="divide-y divide-slate-200">
             <tr>
-              <td colspan="10" class="py-10 text-center text-slate-500">Memuat data...</td>
+              <td colspan="9" class="py-10 text-center text-slate-500">Memuat data...</td>
             </tr>
           </tbody>
         </table>
@@ -323,7 +322,7 @@
 
     async function loadData() {
       const tbody = document.getElementById("tableBody");
-      tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-500">Memuat data...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-slate-500">Memuat data...</td></tr>`;
 
       try {
         const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
@@ -344,10 +343,10 @@
           updateStatusCounters();
           applyFilters();
         } else {
-          tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-red-600">Gagal memuat data: ${json.message}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-red-600">Gagal memuat data: ${json.message}</td></tr>`;
         }
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-red-600">Koneksi gagal. Pastikan URL Apps Script sudah benar & akses diset ke "Anyone".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-red-600">Koneksi gagal. Pastikan URL Apps Script sudah benar & akses diset ke "Anyone".</td></tr>`;
       }
     }
 
@@ -380,38 +379,44 @@
     function renderTable(data) {
       const tbody = document.getElementById("tableBody");
       if (!data || data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-500">Tidak ada data SIK yang sesuai.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-slate-500">Tidak ada data SIK yang sesuai.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = data.map(row => {
         const isNonaktif = row.computedStatus === "NONAKTIF";
         const statusBadge = isNonaktif
-          ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-red-100 text-red-700 border border-red-200">
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-red-100 text-red-700 border border-red-200">
                <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span> NONAKTIF
              </span>`
-          : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">
                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> AKTIF
              </span>`;
 
         const rowBg = isNonaktif ? "bg-red-50/45 hover:bg-red-50/90" : "odd:bg-white even:bg-slate-50/70 hover:bg-blue-50/45";
 
+        const tanggalDisplay = row.tanggalSd
+          ? `<div>${row.tanggal || "-"}</div><div class="text-[11px] text-slate-400">s.d. ${row.tanggalSd}</div>`
+          : `<div>${row.tanggal || "-"}</div>`;
+
+        const waktuDisplay = row.waktuSd
+          ? `<div>${row.waktu || "-"}</div><div class="text-[11px] text-slate-400">s.d. ${row.waktuSd}</div>`
+          : `<div>${row.waktu || "-"}</div>`;
+
         return `
-          <tr class="${rowBg} transition-colors">
-            <td class="py-3.5 px-4 font-semibold text-slate-400 whitespace-nowrap">${row.kode || "-"}</td>
-            <td class="py-3.5 px-4 font-bold text-[#163a70] whitespace-nowrap">${row.nomor || "-"}</td>
-            <td class="py-3.5 px-4 font-semibold text-slate-800">${row.nama || "-"}</td>
-            <td class="py-3.5 px-4 text-slate-700">${row.badan || "-"}</td>
-            <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${row.noHp || "-"}</td>
-            <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">
-              ${row.tanggal || "-"}${row.tanggalSd ? " s.d. " + row.tanggalSd : ""}
+          <tr class="${rowBg} transition-colors align-top">
+            <td class="py-3 px-3 font-semibold text-slate-400 whitespace-nowrap">${row.kode || "-"}</td>
+            <td class="py-3 px-3 font-bold text-[#163a70] whitespace-nowrap">${row.nomor || "-"}</td>
+            <td class="py-3 px-3 font-semibold text-slate-800">${row.nama || "-"}</td>
+            <td class="py-3 px-3 text-slate-700">${row.badan || "-"}</td>
+            <td class="py-3 px-3 text-slate-600 whitespace-nowrap">${row.noHp || "-"}</td>
+            <td class="py-3 px-3 text-slate-600 w-36">${tanggalDisplay}</td>
+            <td class="py-3 px-3 text-slate-600 w-28">${waktuDisplay}</td>
+            <td class="py-3 px-4 text-slate-800 min-w-[260px] max-w-md">
+              <div class="font-medium text-slate-800 leading-snug">${row.pekerjaan || "-"}</div>
+              <div class="mt-1 text-[11px] text-[#163a70] font-semibold">Lokasi: <span class="font-normal text-slate-600">${row.lokasi || "-"}</span></div>
             </td>
-            <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">
-              ${row.waktu || "-"}${row.waktuSd ? " s.d. " + row.waktuSd : ""}
-            </td>
-            <td class="py-3.5 px-4 text-slate-700 max-w-xs">${row.pekerjaan || "-"}</td>
-            <td class="py-3.5 px-4 text-slate-700">${row.lokasi || "-"}</td>
-            <td class="py-3.5 px-4 whitespace-nowrap text-right">${statusBadge}</td>
+            <td class="py-3 px-3 whitespace-nowrap text-right">${statusBadge}</td>
           </tr>
         `;
       }).join("");
