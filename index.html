@@ -35,7 +35,7 @@
       <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
         <h2 class="text-base font-semibold text-slate-800">Formulir Pengisian Data SIK (Kolom A – M)</h2>
         <p class="text-xs text-slate-500 mt-0.5">
-          <strong>Kode (Kolom A)</strong> & <strong>Nomor SIK (Kolom B)</strong> otomatis terisi dari nomor terakhir Kolom A (+1). Nomor SIK tetap bisa diubah manual.
+          <strong>Kode (Kolom A)</strong> otomatis (terkunci). <strong>Nomor SIK (Kolom B)</strong> otomatis dari nomor terakhir Kolom A (+1) dan bisa diketik manual.
         </p>
       </div>
 
@@ -44,14 +44,14 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">
-              Kode (Kolom A) <span class="text-blue-600 normal-case font-normal">(Otomatis)</span>
+              Kode (Kolom A) <span class="text-blue-600 normal-case font-normal">(Otomatis / Terkunci)</span>
             </label>
-            <input type="text" id="kode" readonly
-              class="w-full rounded-lg border border-slate-300 bg-slate-100 text-slate-600 font-semibold px-3 py-2 text-sm cursor-not-allowed outline-none" />
+            <input type="text" id="kode" readonly tabindex="-1"
+              class="w-full rounded-lg border border-slate-300 bg-slate-100 text-slate-600 font-semibold px-3 py-2 text-sm cursor-not-allowed select-none outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">
-              Nomor SIK (Kolom B) * <span class="text-emerald-600 normal-case font-normal">(Auto / Manual)</span>
+              Nomor SIK (Kolom B) * <span class="text-emerald-600 normal-case font-normal">(Auto / Ketik Manual)</span>
             </label>
             <input type="text" id="nomor" required placeholder="Nomor urut SIK"
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-blue-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
@@ -139,6 +139,12 @@
       </form>
     </section>
 
+    <!-- Hidden Form & Iframe untuk POST ke Apps Script tanpa blokir CORS -->
+    <iframe name="gasHiddenIframe" id="gasHiddenIframe" class="hidden"></iframe>
+    <form id="gasHiddenForm" method="POST" target="gasHiddenIframe" class="hidden">
+      <input type="hidden" name="payload" id="gasHiddenPayload" />
+    </form>
+
     <!-- Tabel Data Terbaru -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -191,6 +197,7 @@
     let allRecords = [];
     let currentNextKode = "";
     let currentNextNomor = "";
+    let isSubmitting = false;
 
     function formatTanggalIndo(isoDate) {
       if (!isoDate) return "";
@@ -226,7 +233,7 @@
       tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500">Memuat data terbaru...</td></tr>`;
 
       try {
-        const res = await fetch(GAS_WEB_APP_URL);
+        const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
         const json = await res.json();
 
         if (json.status === "success") {
@@ -285,14 +292,43 @@
       renderTable(filtered);
     });
 
-    document.getElementById("sikForm").addEventListener("submit", async (e) => {
+    // Terima konfirmasi sukses/gagal dari iframe Apps Script
+    window.addEventListener("message", async (event) => {
+      if (!isSubmitting) return;
+      const msg = String(event.data || "");
+      const btn = document.getElementById("submitBtn");
+
+      if (msg.startsWith("OK|")) {
+        const parts = msg.split("|");
+        const rowNum = parts[1] || "";
+        const kodeVal = parts[2] || "";
+        const nomorVal = parts[3] || "";
+
+        showAlert(`Berhasil! Kode ${kodeVal} | No. SIK ${nomorVal} tersimpan di baris ke-${rowNum}.`, true);
+        document.getElementById("sikForm").reset();
+        document.getElementById("waktuMulai").value = "08:00";
+        document.getElementById("waktuSelesai").value = "Selesai";
+        await loadData();
+      } else if (msg.startsWith("ERROR|")) {
+        showAlert("Gagal menyimpan: " + msg.replace("ERROR|", ""), false);
+      }
+
+      isSubmitting = false;
+      btn.disabled = false;
+      btn.innerHTML = `<span>Simpan ke Google Sheet</span>`;
+    });
+
+    document.getElementById("sikForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
+
+      isSubmitting = true;
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
       btn.innerHTML = `<span>Menyimpan...</span>`;
 
       const payload = {
-        kode: document.getElementById("kode").value.trim(),
+        kode: currentNextKode,
         nomor: document.getElementById("nomor").value.trim(),
         nama: document.getElementById("nama").value.trim(),
         badan: document.getElementById("badan").value.trim(),
@@ -307,30 +343,10 @@
         lokasi: document.getElementById("lokasi").value.trim()
       };
 
-      try {
-        const response = await fetch(GAS_WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-
-        const result = await response.json();
-
-        if (result.status === "success") {
-          showAlert(`Berhasil! Kode ${result.kode} | No. SIK ${result.nomor} tersimpan di baris ke-${result.row}.`, true);
-          document.getElementById("sikForm").reset();
-          document.getElementById("waktuMulai").value = "08:00";
-          document.getElementById("waktuSelesai").value = "Selesai";
-          await loadData();
-        } else {
-          showAlert("Gagal menyimpan: " + result.message, false);
-        }
-      } catch (error) {
-        showAlert("Terjadi kesalahan jaringan saat mengirim data ke Google Sheets.", false);
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<span>Simpan ke Google Sheet</span>`;
-      }
+      const hiddenForm = document.getElementById("gasHiddenForm");
+      hiddenForm.action = GAS_WEB_APP_URL;
+      document.getElementById("gasHiddenPayload").value = JSON.stringify(payload);
+      hiddenForm.submit();
     });
 
     document.addEventListener("DOMContentLoaded", loadData);
