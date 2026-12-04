@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Input & Monitoring Surat Izin Kerja (SIK) - KPDJP</title>
+  <title>Surat Izin Kerja (SIK) - KPDJP</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -14,14 +14,15 @@
 
   <!-- Header -->
   <header class="bg-blue-900 text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <h1 class="text-xl font-bold tracking-tight">SURAT IZIN KERJA (SIK) VENDOR</h1>
-        <p class="text-blue-200 text-sm">Building Management • Kantor Pusat Direktorat Jenderal Pajak</p>
+        <h1 class="text-lg font-bold tracking-tight">SURAT IZIN KERJA (SIK) VENDOR</h1>
+        <p class="text-blue-200 text-xs">Building Management • Kantor Pusat Direktorat Jenderal Pajak</p>
       </div>
-      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-800 text-blue-100 border border-blue-700 w-fit">
-        Sinkronisasi Sheet SIK (Kolom A – M)
-      </span>
+      <button type="button" id="toggleFormBtn" onclick="toggleForm()"
+        class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow transition w-fit">
+        + Input Data SIK
+      </button>
     </div>
   </header>
 
@@ -30,132 +31,121 @@
     <!-- Alert Banner -->
     <div id="alertBox" class="hidden rounded-lg p-4 text-sm font-medium"></div>
 
-    <!-- Form Input Card -->
-    <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
-        <h2 class="text-base font-semibold text-slate-800">Formulir Pengisian Data SIK (Kolom A – M)</h2>
-        <p class="text-xs text-slate-500 mt-0.5">
-          <strong>Kode (Kolom A)</strong> otomatis (terkunci). <strong>Nomor SIK (Kolom B)</strong> otomatis dari nomor terakhir Kolom A (+1) dan bisa diketik manual.
-        </p>
+    <!-- Kotak Form Pengisian (Tersembunyi sampai tombol diklik) -->
+    <section id="formSection" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-semibold text-slate-800">Formulir Pengisian Data SIK</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Kode otomatis dari nomor terakhir + 1. Nomor SIK otomatis dan bisa diketik manual.
+          </p>
+        </div>
+        <button type="button" onclick="toggleForm()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">
+          Tutup ✕
+        </button>
       </div>
 
       <form id="sikForm" class="p-6 space-y-5">
-        <!-- Baris 1: Kode (A), Nomor (B), Nama (C), Badan (D) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">
-              Kode (Kolom A) <span class="text-blue-600 normal-case font-normal">(Otomatis / Terkunci)</span>
-            </label>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Kode (Otomatis)</label>
             <input type="text" id="kode" readonly tabindex="-1"
               class="w-full rounded-lg border border-slate-300 bg-slate-100 text-slate-600 font-semibold px-3 py-2 text-sm cursor-not-allowed select-none outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">
-              Nomor SIK (Kolom B) * <span class="text-emerald-600 normal-case font-normal">(Auto / Ketik Manual)</span>
-            </label>
-            <input type="text" id="nomor" required placeholder="Nomor urut SIK"
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nomor SIK * (Auto / Manual)</label>
+            <input type="text" id="nomor" required placeholder="Nomor SIK"
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-blue-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nama Penanggung Jawab (Kolom C) *</label>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nama Penanggung Jawab *</label>
             <input type="text" id="nama" required placeholder="Nama lengkap penanggung jawab"
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Badan Usaha / PT (Kolom D) *</label>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Badan Usaha / PT *</label>
             <input type="text" id="badan" required placeholder="Contoh: PT. Galia Citra Utama"
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
           </div>
         </div>
 
-        <!-- Baris 2: KTP (F), No HP (G), Lokasi (M) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nomor KTP / NIK (Kolom F) *</label>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nomor KTP / NIK *</label>
             <input type="text" id="ktp" required maxlength="16" pattern="[0-9]{16}" placeholder="16 digit NIK KTP"
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">No. HP / WhatsApp (Kolom G) *</label>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">No. HP / WhatsApp *</label>
             <input type="tel" id="noHp" required placeholder="Contoh: 081234567890"
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Lokasi / Gedung & Lantai (Kolom M) *</label>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Lokasi / Gedung & Lantai *</label>
             <input type="text" id="lokasi" required placeholder="Contoh: Lantai 15 Gedung Bhakti KPDJP"
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
           </div>
         </div>
 
-        <!-- Baris 3: Alamat (E) -->
         <div>
-          <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Alamat Lengkap Penanggung Jawab (Kolom E) *</label>
+          <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Alamat Lengkap Penanggung Jawab *</label>
           <input type="text" id="alamat" required placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota/Kabupaten"
             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
         </div>
 
-        <!-- Baris 4: Tanggal (H, I) & Waktu (J, K) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Tanggal Mulai (Kolom H) *</label>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Tanggal Mulai *</label>
             <input type="date" id="tanggalMulai" required
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">s.d. Tanggal Selesai (Kolom I)</label>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">s.d. Tanggal Selesai</label>
             <input type="date" id="tanggalSelesai"
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Waktu Mulai (Kolom J) *</label>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Waktu Mulai *</label>
             <input type="time" id="waktuMulai" required value="08:00"
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">s.d. Waktu Selesai (Kolom K) *</label>
+            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">s.d. Waktu Selesai *</label>
             <input type="text" id="waktuSelesai" required value="Selesai" placeholder="17:00 atau Selesai"
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
           </div>
         </div>
 
-        <!-- Baris 5: Pekerjaan (L) -->
         <div>
-          <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Uraian Pekerjaan (Kolom L) *</label>
+          <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Uraian Pekerjaan *</label>
           <textarea id="pekerjaan" rows="2" required placeholder="Jelaskan detail pekerjaan yang akan dilakukan..."
             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none"></textarea>
         </div>
 
-        <!-- Tombol Submit -->
         <div class="flex items-center justify-end gap-3 pt-2">
           <button type="button" onclick="resetFormKeepNumbers()"
             class="px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
-            Reset Form
+            Reset
           </button>
           <button type="submit" id="submitBtn"
-            class="px-6 py-2.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
-            <span>Simpan ke Google Sheet</span>
+            class="px-6 py-2.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold shadow-sm transition">
+            Simpan ke Google Sheet
           </button>
         </div>
       </form>
     </section>
 
-    <!-- Hidden Form & Iframe untuk POST ke Apps Script tanpa blokir CORS -->
-    <iframe name="gasHiddenIframe" id="gasHiddenIframe" class="hidden"></iframe>
-    <form id="gasHiddenForm" method="POST" target="gasHiddenIframe" class="hidden">
-      <input type="hidden" name="payload" id="gasHiddenPayload" />
-    </form>
-
     <!-- Tabel Data Terbaru -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h2 class="text-base font-semibold text-slate-800">Data SIK Terbaru di Spreadsheet</h2>
-          <p class="text-xs text-slate-500">Menampilkan 50 entri terakhir dari sheet <strong>SIK</strong> (Kolom A – M)</p>
+          <h2 class="text-base font-semibold text-slate-800">Data SIK Terbaru</h2>
+          <p class="text-xs text-slate-500">Menampilkan 40 entri terakhir dari sheet <strong>SIK</strong></p>
         </div>
         <div class="flex items-center gap-2">
           <input type="text" id="searchInput" placeholder="Cari kode, nomor, nama, PT, lokasi..."
             class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-blue-600 outline-none w-full sm:w-64" />
-          <button onclick="loadData()"
+          <button type="button" onclick="loadData()"
             class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">
             Refresh
           </button>
@@ -179,7 +169,7 @@
           </thead>
           <tbody id="tableBody" class="divide-y divide-slate-200">
             <tr>
-              <td colspan="9" class="py-8 text-center text-slate-500">Memuat data dari Google Sheets...</td>
+              <td colspan="9" class="py-8 text-center text-slate-500">Memuat data...</td>
             </tr>
           </tbody>
         </table>
@@ -197,7 +187,22 @@
     let allRecords = [];
     let currentNextKode = "";
     let currentNextNomor = "";
-    let isSubmitting = false;
+
+    function toggleForm() {
+      const section = document.getElementById("formSection");
+      const btn = document.getElementById("toggleFormBtn");
+      const isHidden = section.classList.contains("hidden");
+
+      if (isHidden) {
+        section.classList.remove("hidden");
+        btn.textContent = "Tutup Form";
+        document.getElementById("kode").value = currentNextKode;
+        document.getElementById("nomor").value = currentNextNomor;
+      } else {
+        section.classList.add("hidden");
+        btn.textContent = "+ Input Data SIK";
+      }
+    }
 
     function formatTanggalIndo(isoDate) {
       if (!isoDate) return "";
@@ -217,7 +222,7 @@
         ? "rounded-lg p-4 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200"
         : "rounded-lg p-4 text-sm font-medium bg-red-50 text-red-800 border border-red-200";
       box.classList.remove("hidden");
-      setTimeout(() => box.classList.add("hidden"), 6000);
+      setTimeout(() => box.classList.add("hidden"), 5000);
     }
 
     function resetFormKeepNumbers() {
@@ -230,7 +235,7 @@
 
     async function loadData() {
       const tbody = document.getElementById("tableBody");
-      tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500">Memuat data terbaru...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500">Memuat data...</td></tr>`;
 
       try {
         const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
@@ -292,44 +297,16 @@
       renderTable(filtered);
     });
 
-    // Terima konfirmasi sukses/gagal dari iframe Apps Script
-    window.addEventListener("message", async (event) => {
-      if (!isSubmitting) return;
-      const msg = String(event.data || "");
-      const btn = document.getElementById("submitBtn");
-
-      if (msg.startsWith("OK|")) {
-        const parts = msg.split("|");
-        const rowNum = parts[1] || "";
-        const kodeVal = parts[2] || "";
-        const nomorVal = parts[3] || "";
-
-        showAlert(`Berhasil! Kode ${kodeVal} | No. SIK ${nomorVal} tersimpan di baris ke-${rowNum}.`, true);
-        document.getElementById("sikForm").reset();
-        document.getElementById("waktuMulai").value = "08:00";
-        document.getElementById("waktuSelesai").value = "Selesai";
-        await loadData();
-      } else if (msg.startsWith("ERROR|")) {
-        showAlert("Gagal menyimpan: " + msg.replace("ERROR|", ""), false);
-      }
-
-      isSubmitting = false;
-      btn.disabled = false;
-      btn.innerHTML = `<span>Simpan ke Google Sheet</span>`;
-    });
-
-    document.getElementById("sikForm").addEventListener("submit", (e) => {
+    document.getElementById("sikForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (isSubmitting) return;
-
-      isSubmitting = true;
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      btn.innerHTML = `<span>Menyimpan...</span>`;
+      btn.textContent = "Menyimpan...";
 
+      const nomorInput = document.getElementById("nomor").value.trim();
       const payload = {
         kode: currentNextKode,
-        nomor: document.getElementById("nomor").value.trim(),
+        nomor: nomorInput,
         nama: document.getElementById("nama").value.trim(),
         badan: document.getElementById("badan").value.trim(),
         alamat: document.getElementById("alamat").value.trim(),
@@ -343,10 +320,29 @@
         lokasi: document.getElementById("lokasi").value.trim()
       };
 
-      const hiddenForm = document.getElementById("gasHiddenForm");
-      hiddenForm.action = GAS_WEB_APP_URL;
-      document.getElementById("gasHiddenPayload").value = JSON.stringify(payload);
-      hiddenForm.submit();
+      try {
+        await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify(payload)
+        });
+
+        showAlert(`Tersimpan! Kode ${currentNextKode} | No. SIK ${nomorInput} dikirim ke Google Sheet.`, true);
+        document.getElementById("sikForm").reset();
+        document.getElementById("waktuMulai").value = "08:00";
+        document.getElementById("waktuSelesai").value = "Selesai";
+        document.getElementById("formSection").classList.add("hidden");
+        document.getElementById("toggleFormBtn").textContent = "+ Input Data SIK";
+
+        setTimeout(() => {
+          loadData();
+        }, 1200);
+      } catch (error) {
+        showAlert("Gagal mengirim data ke Google Sheets.", false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan ke Google Sheet";
+      }
     });
 
     document.addEventListener("DOMContentLoaded", loadData);
