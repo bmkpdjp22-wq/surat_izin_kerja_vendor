@@ -35,7 +35,7 @@
       <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
         <h2 class="text-base font-semibold text-slate-800">Formulir Pengisian Data SIK (Kolom A – M)</h2>
         <p class="text-xs text-slate-500 mt-0.5">
-          <strong>Kolom A (Kode)</strong> terisi otomatis. <strong>Kolom B (Nomor)</strong> otomatis melanjutkan nomor terakhir dan dapat diubah manual.
+          <strong>Kode (Kolom A)</strong> & <strong>Nomor SIK (Kolom B)</strong> otomatis terisi dari nomor terakhir Kolom A (+1). Nomor SIK tetap bisa diubah manual.
         </p>
       </div>
 
@@ -221,7 +221,6 @@
       document.getElementById("waktuSelesai").value = "Selesai";
     }
 
-    // Ambil data dan nomor urut berikutnya dari Google Sheets
     async function loadData() {
       const tbody = document.getElementById("tableBody");
       tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500">Memuat data terbaru...</td></tr>`;
@@ -235,7 +234,6 @@
           currentNextKode = json.nextKode || "";
           currentNextNomor = json.nextNomor || "";
 
-          // Isi otomatis Kolom A (Kode) & saran Kolom B (Nomor)
           document.getElementById("kode").value = currentNextKode;
           document.getElementById("nomor").value = currentNextNomor;
 
@@ -274,7 +272,6 @@
       `).join("");
     }
 
-    // Filter pencarian tabel
     document.getElementById("searchInput").addEventListener("input", (e) => {
       const keyword = e.target.value.toLowerCase();
       const filtered = allRecords.filter(r =>
@@ -288,7 +285,6 @@
       renderTable(filtered);
     });
 
-    // Kirim form ke Google Sheets
     document.getElementById("sikForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
@@ -325,7 +321,7 @@
           document.getElementById("sikForm").reset();
           document.getElementById("waktuMulai").value = "08:00";
           document.getElementById("waktuSelesai").value = "Selesai";
-          await loadData(); // Muat ulang tabel sekaligus update Kode & Nomor berikutnya
+          await loadData();
         } else {
           showAlert("Gagal menyimpan: " + result.message, false);
         }
